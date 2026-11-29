@@ -106,6 +106,9 @@ const AboutPreview = ({ detailed = false }: { detailed: boolean }) => {
                   "NEON (serverless db)",
                   "GIT",
                   "GITHUB",
+                  "JWT authentication & authorization with Bcrypt and JOSE",
+                  "Role Based Access Control (RBAC)",
+                  "zod validation",
                 ].map((item) => (
                   <li
                     key={item}
@@ -116,15 +119,12 @@ const AboutPreview = ({ detailed = false }: { detailed: boolean }) => {
                 ))}
               </ul>
 
-              <h2 className="mb-2 text-xl/relaxed font-medium sm:text-2xl/relaxed dark:text-slate-100">
+              {/* <h2 className="mb-2 text-xl/relaxed font-medium sm:text-2xl/relaxed dark:text-slate-100">
                 Currently Learning
               </h2>
               <ul className="mb-10 flex flex-wrap justify-center gap-2 sm:justify-start">
                 {[
-                  "Authentication",
-                  "Authorization",
-                  "Role Based Access Control (RBAC)",
-                  "zod validation",
+                  
                 ].map((item) => (
                   <li
                     key={item}
@@ -133,7 +133,7 @@ const AboutPreview = ({ detailed = false }: { detailed: boolean }) => {
                     {item.toUpperCase()}
                   </li>
                 ))}
-              </ul>
+              </ul> */}
             </div>
           )}
         </div>

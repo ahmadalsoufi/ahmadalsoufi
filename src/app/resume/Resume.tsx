@@ -34,37 +34,62 @@ const myInfo = [
 const coursework = [];
 
 const skills = {
-  fullstack: [
+  "Full-Stack": [
     "HTML",
     "CSS",
     "Tailwind CSS",
     "JavaScript",
     "TypeScript",
-    "React",
+    "React.js",
     "Next.js",
-    "Postgresql",
-    "prisma orm",
+    "PostgreSQL",
+    "Prisma ORM",
+    "JWT-based authentication",
+    "Role-Based Access Control (RBAC)",
+    "REST APIs",
   ],
-  tools: [
+  Tools: [
     "Git",
     "GitHub",
     "Strapi (CMS)",
     "Neon (Serverless DB)",
-    "cloudinary",
-    "vercel",
+    "Cloudinary",
+    "Vercel",
   ],
+  Other: ["Microsoft Office (Excel, Word, PowerPoint, Outlook)"],
 };
-const languages = ["arabic", "english"];
+const languages = ["Arabic (Native)", "English (Professional)"];
 
 const projects = [
   {
+    title: "Multi-user Blogging Web App",
+    texts: [
+      "Developed a multi-user blogging web app where users register, log in, and send, edit, read, and delete posts.",
+      "Applied stateless JWT authentication & authorization using bcrypt and jose.",
+      "Implemented Role-Based Access Control (User, Admin, Super Admin)",
+      "Applied security best practices using data access layers (DAL) & data transfer objects (DTO).",
+      "Added account statuses (Active, Banned) with protective rules enforced at DAL.",
+      "Created Context API for active-user state, which is used for UI-only checks.",
+      "Made an Admin panel with search filtering via query parameters to search for a user.",
+    ],
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Tailwind CSS",
+      "Neon",
+    ],
+    fullstack: true,
+    url: "https://soyorek.com",
+  },
+  {
     title: "Personal Portfolio",
     texts: [
-      "A living project that continuously updates with my latest work, tech stack, and my current status",
+      "A living project that continuously updates with my latest work, tech stack, and my current status.",
       "Integrated Prisma ORM for content management and Neon for persistent database storage.",
       "Built a contact form using Next.js server actions and Resend to process and store submissions.",
       "Applied route caching strategies to deliver instant page loads.",
-      "Implemented animations,  responsive layouts, and appealing designs with Tailwind CSS.",
     ],
     tools: [
       "Next.js",
@@ -75,16 +100,16 @@ const projects = [
       "Neon",
       "Resend",
     ],
-    fullstack: false,
+    fullstack: true,
     url: "https://ahmadalsoufi.com",
     github: "https://GitHub.com/ahmadalsoufi/my-portfolio-fullstack",
   },
+
   {
     title: "Custom Landing Page",
     texts: [
       "Responsive design layouts with HTML and CSS.",
       "Appealing and smooth behavior with features such as custom lazy loading added via Vanilla JavaScript.",
-      "Focused on appealing user experience (UX) and user interface (UI).",
     ],
     fullstack: false,
     url: null,
@@ -98,22 +123,21 @@ const Resume = () => {
     <>
       <button
         onClick={() => window.print()}
-        className="my-3 cursor-pointer rounded-lg bg-blue-500 px-5 py-1 text-sm font-medium text-slate-100 capitalize underline-offset-2 shadow-md transition-all duration-300 hover:bg-blue-600 hover:text-slate-100 sm:text-lg dark:text-slate-100 print:hidden"
+        className="print:box-decoration-clone my-3 cursor-pointer rounded-lg bg-blue-500 px-5 py-1 text-sm font-medium text-slate-100 capitalize underline-offset-2 shadow-md transition-all duration-300 hover:bg-blue-600 hover:text-slate-100 sm:text-lg dark:text-slate-100 print:hidden"
       >
         print resume
       </button>
-      <main className="box-border max-w-[210mm] bg-slate-50 p-[10mm] sm:p-[12mm] text-sm shadow-md sm:rounded-lg print:m-0 print:w-[210mm] print:overflow-hidden print:rounded-none print:p-[12mm] print:shadow-none">
+      <main className="print:box-decoration-clone max-w-[210mm] bg-slate-50 p-[10mm] sm:p-[15mm] text-sm shadow-md sm:rounded-lg print:m-0 print:w-full print:overflow-hidden print:rounded-none print:p-[13mm] print:shadow-none">
         <div className="mb-3">
           <div className="border-b-md mx-auto mb-2 w-fit py-[1mm] text-center">
             <h1 className="text-3xl/tight font-bold capitalize min-[500px]:text-4xl/tight sm:text-5xl/tight print:text-5xl/tight">
               Ahmad Alsoufi
             </h1>
             <h2 className="text-xl/relaxed font-semibold capitalize sm:text-2xl/relaxed print:text-2xl/relaxed">
-              Full-Stack Software Developer
+              Full-Stack Web Developer
             </h2>
             <h3 className="text-base/relaxed font-medium capitalize sm:text-lg/relaxed print:text-lg/relaxed text-slate-600">
-              Abu Dhabi, United Arab Emirates (UAE) -{" "}
-              <span className="text-[#416541]">valid visa</span>
+              Abu Dhabi, UAE
             </h3>
           </div>
 
@@ -137,12 +161,11 @@ const Resume = () => {
           </ul>
 
           <p className="text-center text-sm sm:text-start print:text-start">
-            Computer programming graduate specializing in software engineering
-            with modern technologies primariy{" "}
-            <span className="font-medium">Next.js, and TypeScript, </span> I
-            work with{" "}
-            <span className="font-medium">Prisma ORM and PostgreSQL</span> for
-            relational database development, and use tools including{" "}
+            Computer programming graduate specializing in web development with
+            modern technologies primarily{" "}
+            <span className="font-medium">Next.js and TypeScript, </span> I work
+            with <span className="font-medium">Prisma ORM and PostgreSQL</span>{" "}
+            for relational database development, and use tools including{" "}
             <span className="font-medium">Git, GitHub, and Vercel</span> to
             manage and deploy{" "}
             <span className="font-medium">full-stack applications.</span>
@@ -150,21 +173,21 @@ const Resume = () => {
         </div>
 
         {/* skills section */}
-        <div className="mb-4 text-sm">
-          <h2 className="border-b-sm text-3xl/normal font-medium text-blue-500 capitalize">
+        <section className="mb-2 text-sm break-inside-avoid">
+          <h2 className="border-b-sm text-3xl/normal font-medium text-blue-500">
             Skills
           </h2>
 
-          <div className="grid space-y-1.5">
+          <div className="grid space-y-1 sm:space-y-0 print:space-y-0">
             {Object.entries(skills).map((skillsPairs) => (
               <div key={skillsPairs[0][0]}>
-                <h3 className="mt-1 text-lg/relaxed font-medium capitalize">
+                <h3 className="mt-1 text-lg/relaxed font-medium">
                   {skillsPairs[0]}
                 </h3>
 
                 <ul className="flex flex-wrap gap-x-2">
                   {skillsPairs[1].map((skill, index) => (
-                    <li key={skill} className="text-sm capitalize">
+                    <li key={skill} className="text-sm">
                       {skill}
                       {index < skillsPairs[1].length - 1 ? ", " : "."}
                     </li>
@@ -173,15 +196,15 @@ const Resume = () => {
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Projects section */}
-        <div className="mb-4 text-sm">
+        <section className="mb-2 text-sm break-inside-avoid">
           <h2 className="border-b-sm text-3xl/normal font-medium text-blue-500 capitalize">
             Projects
           </h2>
 
-          <ul className="space-y-3">
+          <ul className="space-y-2 sm:space-y-1 print:space-y-1">
             {projects.map((project) => (
               <li key={project.title}>
                 <h3 className="mt-1 text-xl/normal font-medium capitalize flex flex-col sm:flex-row sm:justify-between sm:items-center print:flex-row print:justify-between print:items-center">
@@ -192,15 +215,19 @@ const Resume = () => {
                         <a target="_blank" href={project.url}>
                           View live
                         </a>
-                        <span className="text-slate-500"> | </span>
+                        {project.github && (
+                          <span className="text-slate-500"> | </span>
+                        )}
                       </>
                     )}
-                    <a target="_blank" href={project.github}>
-                      GitHub
-                    </a>
+                    {project.github && (
+                      <a target="_blank" href={project.github}>
+                        GitHub
+                      </a>
+                    )}
                   </div>
                 </h3>
-                <ul className="flex gap-2 text-sm/tight mb-3 flex-wrap">
+                <ul className="flex gap-2 text-sm/tight mb-2.5 flex-wrap">
                   {project.tools.map((tool, i) => (
                     <li key={tool} className="font-medium tracking-wider">
                       {tool}
@@ -209,11 +236,6 @@ const Resume = () => {
                   ))}
                 </ul>
 
-                {project.fullstack ? (
-                  <h4 className="text-sm/normal tracking-wide font-medium capitalize text-slate-500">
-                    Full-stack Web Application
-                  </h4>
-                ) : null}
                 <ul>
                   {project.texts.map((text) => (
                     <li key={text} className="ml-5 list-disc text-sm/relaxed">
@@ -224,10 +246,10 @@ const Resume = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </section>
 
         {/* Education section */}
-        <div className="mb-4 text-sm">
+        <section className="mb-2 text-sm break-inside-avoid">
           <h2 className="border-b-sm text-3xl/normal font-medium text-blue-500 capitalize">
             Education
           </h2>
@@ -247,23 +269,22 @@ const Resume = () => {
               </p>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Languages section */}
-        <div className="text-sm">
+        <section className="text-sm break-inside-avoid space-y-2">
           <h2 className="border-b-sm text-3xl/normal font-medium text-blue-500 capitalize">
             languages
           </h2>
 
-          <ul className="flex space-x-2">
+          <ul className="flex flex-col space-y-1 space-x-2">
             {languages.map((language, index) => (
-              <li key={language} className="text-sm capitalize">
+              <li key={language} className="text-sm ml-5 list-disc capitalize">
                 {language}
-                {index < languages.length - 1 && <span>, </span>}
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       </main>
     </>
   );

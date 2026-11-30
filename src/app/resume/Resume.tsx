@@ -4,8 +4,12 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Ahmad Alsoufi | Resume",
-  description:
-    "Ahmad Alsoufi is a Full-Stack Web developer specializing in Next.js, TypeScript, PostgreSQL, and Prisma ORM. Seeking opportunities in Abu Dhabi, UAE",
+  description: `Full-Stack Developer building web applications with Next.js,
+            TypeScript, React, PostgreSQL, and Prisma ORM. Experienced
+            implementing stateless JWT authentication, role-based access control
+            (RBAC), server actions, and route caching, deployed via Git, GitHub,
+            and Vercel. Bilingual in Arabic and English. Based in Abu Dhabi, UAE
+            with a valid visa.`,
   authors: {
     name: "Ahmad Alsoufi",
     url: "https://GitHub.com/ahmadalsoufi",
@@ -34,7 +38,7 @@ const myInfo = [
 const coursework = [];
 
 const skills = {
-  "Full-Stack": [
+  Frontend: [
     "HTML",
     "CSS",
     "Tailwind CSS",
@@ -42,22 +46,25 @@ const skills = {
     "TypeScript",
     "React.js",
     "Next.js",
+  ],
+  "Backend & Databases": [
     "PostgreSQL",
     "Prisma ORM",
-    "JWT-based authentication",
+    "JWT Authentication",
     "Role-Based Access Control (RBAC)",
     "REST APIs",
+    "Server Actions",
+    "Neon",
   ],
-  Tools: [
+  "Tools & Deployment": [
     "Git",
     "GitHub",
     "Strapi (CMS)",
-    "Neon (Serverless DB)",
     "Cloudinary",
     "Vercel",
   ],
-  Other: ["Microsoft Office (Excel, Word, PowerPoint, Outlook)"],
 };
+
 const languages = ["Arabic (Native)", "English (Professional)"];
 
 const projects = [
@@ -127,7 +134,7 @@ const Resume = () => {
       >
         print resume
       </button>
-      <main className="print:box-decoration-clone max-w-[210mm] bg-slate-50 p-[10mm] sm:p-[15mm] text-sm shadow-md sm:rounded-lg print:m-0 print:w-full print:overflow-hidden print:rounded-none print:p-[13mm] print:shadow-none">
+      <main className="print:box-decoration-clone max-w-[210mm] bg-slate-50 p-[10mm] sm:p-[15mm] text-sm shadow-md sm:rounded-lg print:m-0 print:w-full print:overflow-hidden print:rounded-none print:p-[12mm] print:shadow-none">
         <div className="mb-3">
           <div className="border-b-md mx-auto mb-2 w-fit py-[1mm] text-center">
             <h1 className="text-3xl/tight font-bold capitalize min-[500px]:text-4xl/tight sm:text-5xl/tight print:text-5xl/tight">
@@ -136,8 +143,9 @@ const Resume = () => {
             <h2 className="text-xl/relaxed font-semibold capitalize sm:text-2xl/relaxed print:text-2xl/relaxed">
               Full-Stack Web Developer
             </h2>
-            <h3 className="text-base/relaxed font-medium capitalize sm:text-lg/relaxed print:text-lg/relaxed text-slate-600">
-              Abu Dhabi, UAE
+            <h3 className="text-base/relaxed font-medium sm:text-lg/relaxed print:text-lg/relaxed text-slate-600">
+              Abu Dhabi, UAE -{" "}
+              <span className="text-green-800">Valid Visa</span>
             </h3>
           </div>
 
@@ -161,14 +169,21 @@ const Resume = () => {
           </ul>
 
           <p className="text-center text-sm sm:text-start print:text-start">
-            Computer programming graduate specializing in web development with
-            modern technologies primarily{" "}
-            <span className="font-medium">Next.js and TypeScript, </span> I work
-            with <span className="font-medium">Prisma ORM and PostgreSQL</span>{" "}
-            for relational database development, and use tools including{" "}
-            <span className="font-medium">Git, GitHub, and Vercel</span> to
-            manage and deploy{" "}
-            <span className="font-medium">full-stack applications.</span>
+            Full-Stack Developer building web applications with{" "}
+            <span className="font-medium">
+              Next.js, TypeScript, React, PostgreSQL, and Prisma ORM
+            </span>
+            {". "}
+            Experienced implementing{" "}
+            <span className="font-medium">
+              stateless JWT authentication, role-based access control (RBAC),
+              server actions, and route caching
+            </span>
+            {", "}
+            deployed via Git, GitHub, and Vercel. Bilingual in Arabic and
+            English. Based in{" "}
+            <span className="font-medium">Abu Dhabi, UAE</span> with a valid
+            visa.
           </p>
         </div>
 
@@ -255,8 +270,8 @@ const Resume = () => {
           </h2>
 
           <div>
-            <h3 className="mt-1 text-lg/normal font-medium capitalize">
-              Associate degree in <span>Computer Programming</span>
+            <h3 className="mt-1 text-lg/normal font-medium  ">
+              Associate Degree in <span>Computer Programming</span>
             </h3>
 
             <div>

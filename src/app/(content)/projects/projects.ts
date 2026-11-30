@@ -57,6 +57,7 @@ export async function getProjects({
       // pagination
       skip: page ? (Number(page) - 1) * PROJECTS_PER_PAGE : undefined,
       take: PROJECTS_PER_PAGE,
+      orderBy: { featured: "desc" },
     });
 
     const projectsCount = await prisma.project.count({
